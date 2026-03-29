@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise 🎂</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+            background: black;
+            color: white;
+        }
+
+        #countdownPage {
+            margin-top: 100px;
+        }
+
+        #countdown {
+            font-size: 40px;
+        }
+
+        #birthdayPage {
+            display: none;
+            position: relative;
+            height: 100vh;
+        }
+
+        #photo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        #message {
+            position: absolute;
+            top: 40%;
+            width: 100%;
+            font-size: 50px;
+            font-weight: bold;
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px yellow; }
+            to { text-shadow: 0 0 30px red; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="countdownPage">
+    <h1>⏳ Countdown to April 5 🎂</h1>
+    <div id="countdown"></div>
+</div>
+
+<div id="birthdayPage">
+    <img id="photo" src="photo.jpg">
+    <div id="message">🎉 Happy Birthday Premsai 🎂</div>
+</div>
+
+<script>
+function start() {
+    const now = new Date();
+
+    // April 5, 12:00 AM
+    const target = new Date(
+        now.getFullYear(),
+        3, 5,   // April = 3
+        0, 0, 0
+    );
+
+    if (now >= target) {
+        showBirthday();
+    } else {
+        updateCountdown(target);
+    }
+}
+
+function updateCountdown(target) {
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+        showBirthday();
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+    setTimeout(() => updateCountdown(target), 1000);
+}
+
+function showBirthday() {
+    document.getElementById("countdownPage").style.display = "none";
+    document.getElementById("birthdayPage").style.display = "block";
+}
+
+start();
+setInterval(start, 1000);
+</script>
+
+</body>
+</html>
